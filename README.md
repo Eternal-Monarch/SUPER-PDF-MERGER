@@ -1,5 +1,5 @@
 # SUPER-PDF-MERGER
 
-##LINK 
+#LINK 
 
 https://eternal-monarch.github.io/SUPER-PDF-MERGER/
