@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super PDF Merger</title>
+<style>
+:root{--bg:#e8f4f6;--card:#fff;--ink:#08303a;--mute:#4d6f78;--water:#0891a8;--deep:#05687d;--line:#c5dfe4;--bad:#b3261e;color-scheme:light}
+[data-theme=dark]{--bg:#04171d;--card:#0a2630;--ink:#e2f4f7;--mute:#93b9c2;--water:#22b8cf;--deep:#0d8aa0;--line:#174450;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Hind Siliguri","Noto Sans Bengali",sans-serif;overflow-x:hidden}
+.sea{position:fixed;inset:auto 0 0;height:30vh;pointer-events:none;overflow:hidden}
+.sea i{position:absolute;left:-75vw;top:55%;width:250vw;height:250vw;border-radius:43%;background:var(--water);opacity:.13;animation:spin 18s linear infinite;will-change:transform}
+.sea i+i{border-radius:40%;top:64%;animation-duration:26s}
+@keyframes spin{to{transform:rotate(360deg)}}
+main{position:relative;max-width:760px;margin:auto;padding:20px 16px 120px}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{margin:0 auto 0 0;font-size:1.6rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,#drop:focus-within{outline:3px solid var(--water)}
+#drop{display:block;margin:20px 0;padding:44px 16px;text-align:center;border:2px dashed var(--water);border-radius:28px;background:var(--card);cursor:pointer}
+#drop.over{background:var(--line)}
+#drop b{display:block;font-size:1.25rem}
+#drop input{position:absolute;opacity:0;width:1px}
+.info{color:var(--mute);margin:8px 0}
+#warn{color:var(--bad);white-space:pre-line}
+#go{width:100%;padding:14px;font-size:1.15rem;font-weight:700;background:var(--deep);color:#fff;border:0}
+#tank{position:relative;height:64px;margin:16px 0;border:2px solid var(--water);border-radius:20px;overflow:hidden;background:var(--card);display:none}
+#fill{position:absolute;inset:0;transform:translateX(-100%);background:var(--water);opacity:.45;transition:transform .3s}
+#pct{position:relative;text-align:center;line-height:60px;font-weight:700}
+ol{list-style:none;padding:0;max-height:46vh;overflow:auto}
+li{display:flex;gap:6px;align-items:center;background:var(--card);border-bottom:1px solid var(--line);padding:6px 10px;content-visibility:auto;contain-intrinsic-size:auto 48px}
+li span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+li button{padding:2px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.sea i{animation:none}}
+#go,#again{display:block;width:100%}
+#again{background:#15803d;color:#fff;border:0;padding:14px;font-size:1.15rem;font-weight:700;margin:12px 0}
+[hidden]{display:none!important}
+.th{width:36px;height:46px;flex:none;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#888;font-size:11px}
+.th canvas{max-width:100%;max-height:100%}
+li .x{color:#fff;background:#b3261e;border:0}
+ol.grid,ol.big{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+ol.big{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.grid li,.big li{position:relative;flex-wrap:wrap;justify-content:center;border:1px solid var(--line);border-radius:12px;contain-intrinsic-size:auto 230px}
+.grid .th,.big .th{width:100%;height:150px}
+.big .th{height:260px}
+.grid li span,.big li span{flex:0 0 100%;font-size:.85rem}
+.grid .x,.big .x{position:absolute;top:4px;right:4px}
+#timer{display:none;position:relative;width:170px;height:170px;margin:16px auto}
+#timer svg{transform:rotate(-90deg)}
+#timer circle{fill:none;stroke-width:8;stroke:var(--line)}
+#arc{stroke:var(--water)!important;stroke-linecap:round;stroke-dasharray:314;transition:stroke-dashoffset .25s linear}
+#clock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.run #clock{animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.run #clock{animation:none}}
+</style>
+</head>
+<body>
+<div class="sea"><i></i><i></i></div>
+<main>
+<header><h1>Super PDF Merger</h1><button id="lang">বাংলা</button><button id="theme"></button></header>
+<label id="drop"><b data-t="drop"></b><span data-t="private"></span><input id="pick" type="file" accept=".pdf,application/pdf" multiple></label>
+<p class="info" id="pc"></p>
+<p class="info" id="sum"></p>
+<div class="row"><button id="sort" data-t="sort"></button><button id="clear" data-t="clear"></button><button id="more" data-t="more"></button>
+<button data-v="list" data-t="vl"></button><button data-v="grid" data-t="vg"></button><button data-v="big" data-t="vb"></button></div>
+<ol id="list"></ol>
+<button id="go" data-t="go" disabled></button>
+<div id="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle id="arc" cx="60" cy="60" r="50"/></svg><div id="clock" role="timer"></div></div>
+<div id="tank"><div id="fill"></div><div id="pct"></div></div>
+<p class="info" id="status" aria-live="polite"></p>
+<p id="warn"></p>
+<button id="again" data-t="again" hidden></button>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const T={
+en:{more:"+ Add more PDFs",vl:"List",vg:"Grid",vb:"Large preview",drop:"Drop PDFs here or click to choose",private:"Files stay on this computer. No compression.",sort:"Sort by name",clear:"Remove all",go:"Merge and download",again:"⬇ Download PDF",dark:"Dark",light:"Light",
+pc:(c,m)=>`Your computer: ${c} processor threads, about ${m} GB RAM${m>=8?" or more":""}`,
+sum:(n,mb,b,t)=>`${n} files, ${mb} MB, ${b} batches. Estimated time: about ${t}`,
+run:(b,B,i,n,t)=>`Batch ${b} of ${B}: file ${i} of ${n}. About ${t} left`,
+save:"Writing the merged PDF. Please keep this tab open.",done:(p,mb,t)=>`Done. ${p} pages, ${mb} MB, took ${t}. Download started.`,
+big:"This is very large for your RAM. The browser may run out of memory. If it does, merge in two or three parts.",
+skip:"NOT included (damaged or password protected):",fail:"Merge failed, most likely not enough memory. Try fewer files.",net:"Could not load the PDF engine. Connect to the internet and reload.",s:"sec",m:"min"},
+bn:{more:"+ আরও PDF যোগ করুন",vl:"তালিকা",vg:"গ্রিড",vb:"বড় প্রিভিউ",drop:"এখানে PDF ছাড়ুন অথবা ক্লিক করে বাছাই করুন",private:"ফাইল আপনার কম্পিউটারেই থাকবে। কোনো কম্প্রেশন নেই।",sort:"নাম অনুযায়ী সাজান",clear:"সব মুছুন",go:"মার্জ করে ডাউনলোড করুন",again:"⬇ PDF ডাউনলোড করুন",dark:"ডার্ক",light:"লাইট",
+pc:(c,m)=>`আপনার কম্পিউটার: ${c}টি প্রসেসর থ্রেড, প্রায় ${m} GB${m>=8?" বা বেশি":""} RAM`,
+sum:(n,mb,b,t)=>`${n}টি ফাইল, ${mb} MB, ${b}টি ব্যাচ। আনুমানিক সময়: প্রায় ${t}`,
+run:(b,B,i,n,t)=>`ব্যাচ ${b}/${B}: ফাইল ${i}/${n}। আর প্রায় ${t}`,
+save:"মার্জ করা PDF তৈরি হচ্ছে। ট্যাবটি খোলা রাখুন।",done:(p,mb,t)=>`সম্পন্ন। ${p} পৃষ্ঠা, ${mb} MB, সময় লেগেছে ${t}। ডাউনলোড শুরু হয়েছে।`,
+big:"আপনার RAM-এর তুলনায় ফাইল অনেক বড়। মেমোরি শেষ হতে পারে। তেমন হলে দুই বা তিন ভাগে মার্জ করুন।",
+skip:"যুক্ত হয়নি (নষ্ট বা পাসওয়ার্ড দেওয়া):",fail:"মার্জ ব্যর্থ, সম্ভবত মেমোরি কম। কম ফাইল দিয়ে চেষ্টা করুন।",net:"PDF ইঞ্জিন লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে রিলোড করুন।",s:"সেকেন্ড",m:"মিনিট"}};
+const $=id=>document.getElementById(id);
+const cores=navigator.hardwareConcurrency||4,ram=navigator.deviceMemory||4;
+let lang="en",files=[],busy=false,url=null,view="list";
+const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+const thumbs=new WeakMap();let queue=Promise.resolve();
+async function thumb(f,box){
+  if(!box.isConnected||busy||!window.pdfjsLib)return;
+  let c=thumbs.get(f);
+  if(!c){
+    const u=URL.createObjectURL(f),task=pdfjsLib.getDocument(u);
+    try{
+      const page=await(await task.promise).getPage(1);
+      const v=page.getViewport({scale:1}),vp=page.getViewport({scale:260/Math.max(v.width,v.height)});
+      c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
+      await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+      thumbs.set(f,c);
+    }catch(x){box.textContent="PDF"}
+    await task.destroy();URL.revokeObjectURL(u);
+  }
+  if(c)box.replaceChildren(c);
+}
+const seen=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;seen.unobserve(e.target);
+  queue=queue.then(()=>thumb(e.target.f,e.target)).catch(()=>{});
+}),{rootMargin:"200px"});
+const t=()=>T[lang];
+const MB=b=>(b/1048576).toFixed(1);
+const time=s=>s<90?Math.max(1,Math.ceil(s))+" "+t().s:Math.ceil(s/60)+" "+t().m;
+const total=()=>files.reduce((a,f)=>a+f.size,0);
+const estimate=()=>total()/1048576/(cores>=8?30:cores>=4?20:10)+files.length*.04+1;
+function batches(){
+  const out=[];let cur=[],size=0;
+  for(const f of files){
+    if(cur.length&&(cur.length>=cores*12||size+f.size>ram*32*1048576)){out.push(cur);cur=[];size=0}
+    cur.push(f);size+=f.size;
+  }
+  if(cur.length)out.push(cur);
+  return out;
+}
+function render(){
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t()[e.dataset.t]);
+  $("lang").textContent=lang=="en"?"বাংলা":"English";
+  $("theme").textContent=document.documentElement.dataset.theme=="dark"?t().light:t().dark;
+  $("pc").textContent=t().pc(cores,ram);
+  $("sum").textContent=files.length?t().sum(files.length,MB(total()),batches().length,time(estimate())):"";
+  if(!busy)$("warn").textContent=total()>ram*150*1048576?t().big:"";
+  seen.disconnect();$("list").className=view;
+  document.querySelectorAll("[data-v]").forEach(b=>b.disabled=b.dataset.v==view);
+  const frag=document.createDocumentFragment();
+  files.forEach((f,i)=>{
+    const li=document.createElement("li"),s=document.createElement("span");
+    s.textContent=`${i+1}. ${f.name} (${MB(f.size)} MB)`;s.title=f.name;
+    const th=document.createElement("div");th.className="th";th.textContent="PDF";th.f=f;
+    if(thumbs.has(f))th.replaceChildren(thumbs.get(f));else seen.observe(th);
+    li.append(th,s);
+    for(const [label,fn] of [["↑",()=>i&&files.splice(i-1,0,...files.splice(i,1))],["↓",()=>files.splice(i+1,0,...files.splice(i,1))],["✕",()=>files.splice(i,1)]]){
+      const b=document.createElement("button");b.textContent=label;b.disabled=busy;if(label=="✕"){b.className="x";b.ariaLabel="Remove "+f.name}
+      b.onclick=()=>{const y=$("list").scrollTop;fn();render();$("list").scrollTop=y};li.append(b);
+    }
+    frag.append(li);
+  });
+  $("list").replaceChildren(frag);
+  $("go").disabled=busy||!files.length;
+  $("sort").disabled=$("clear").disabled=$("pick").disabled=$("more").disabled=busy;
+}
+function add(list){
+  if(busy)return;
+  $("again").hidden=true;
+  for(const f of list)if(/\.pdf$/i.test(f.name)||f.type=="application/pdf")files.push(f);
+  render();
+}
+$("more").onclick=()=>$("pick").click();
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+$("pick").onchange=e=>{add(e.target.files);e.target.value=""};
+addEventListener("dragover",e=>{e.preventDefault();$("drop").classList.add("over")});
+addEventListener("dragleave",()=>$("drop").classList.remove("over"));
+addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");add(e.dataTransfer.files)});
+$("sort").onclick=()=>{files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));render()};
+$("clear").onclick=()=>{files=[];render()};
+$("lang").onclick=()=>{lang=lang=="en"?"bn":"en";document.documentElement.lang=lang;render()};
+$("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme=="dark"?"light":"dark";render()};
+document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+
+// Runs in a background thread so the page never freezes
+function worker(){
+  onmessage=async e=>{
+    try{importScripts("https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js")}catch(x){return postMessage({type:"net"})}
+    try{
+      const out=await PDFLib.PDFDocument.create(),skipped=[];let i=0,bytes=0;
+      for(let b=0;b<e.data.length;b++)for(const f of e.data[b]){
+        try{
+          const src=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{updateMetadata:false});
+          const pages=await out.copyPages(src,src.getPageIndices());
+          pages.forEach(p=>out.addPage(p));
+        }catch(x){skipped.push(f.name)}
+        i++;bytes+=f.size;postMessage({type:"step",i,b:b+1,bytes});
+      }
+      if(!out.getPageCount())return postMessage({type:"error",skipped});
+      postMessage({type:"save"});
+      const data=await out.save({addDefaultPage:false,updateFieldAppearances:false,objectsPerTick:200});
+      postMessage({type:"done",data,pages:out.getPageCount(),skipped},[data.buffer]);
+    }catch(x){postMessage({type:"error",skipped:[]})}
+  };
+}
+function download(){const a=document.createElement("a");a.href=url;a.download="merged.pdf";document.body.append(a);a.click();a.remove()}
+$("again").onclick=download;
+$("go").onclick=()=>{
+  const groups=batches(),n=files.length,all=total(),start=performance.now();
+  const w=new Worker(URL.createObjectURL(new Blob([`(${worker})()`],{type:"text/javascript"})));
+  busy=true;$("again").hidden=true;$("warn").textContent="";$("tank").style.display="block";
+  if(url)URL.revokeObjectURL(url);
+  const progress=p=>{$("fill").style.transform=`translateX(${p-100}%)`;$("pct").textContent=Math.round(p)+"%"};
+  const skippedText=s=>s.length?t().skip+"\n"+s.join("\n"):"";
+  const end=()=>{busy=false;w.terminate();render()};
+  progress(0);render();
+  let endAt=start+estimate()*1000,span=estimate()*1000;
+  $("timer").style.display="block";$("timer").classList.add("run");
+  const show=ms=>{const x=Math.ceil(Math.max(0,ms)/1000);$("clock").textContent=String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");$("arc").style.strokeDashoffset=314*(1-Math.min(1,Math.max(0,ms)/span))};
+  const tick=()=>show(Math.max(1000,endAt-performance.now()));
+  tick();const iv=setInterval(tick,200);
+  const stop=ok=>{clearInterval(iv);$("timer").classList.remove("run");if(ok)show(0);else $("timer").style.display="none"};
+  w.onmessage=({data:m})=>{
+    const secs=(performance.now()-start)/1000;
+    if(m.type=="step"){
+      const done=m.bytes/all;progress(done*90);endAt=performance.now()+secs/done*(1.1-done)*1000;span=Math.max(span,endAt-performance.now());
+      $("status").textContent=t().run(m.b,groups.length,m.i,n,time(secs/done*(1.1-done)));
+    }else if(m.type=="save"){progress(92);$("status").textContent=t().save}
+    else if(m.type=="done"){
+      url=URL.createObjectURL(new Blob([m.data],{type:"application/pdf"}));
+      stop(true);download();progress(100);$("again").hidden=false;
+      $("status").textContent=t().done(m.pages,MB(m.data.length),time(secs));
+      end();$("warn").textContent=skippedText(m.skipped);
+    }else{
+      stop(false);end();$("status").textContent="";
+      $("warn").textContent=m.type=="net"?t().net:t().fail+"\n"+skippedText(m.skipped||[]);
+    }
+  };
+  w.onerror=()=>{stop(false);end();$("warn").textContent=t().fail};
+  w.postMessage(groups);
+};
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";
+render();
+</script>
+</body>
+</html>
