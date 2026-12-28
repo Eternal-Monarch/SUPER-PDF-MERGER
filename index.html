@@ -27,7 +27,7 @@ button:focus-visible,#drop:focus-within{outline:3px solid var(--water)}
 #drop b{display:block;font-size:1.25rem}
 #drop input{position:absolute;opacity:0;width:1px}
 .info{color:var(--mute);margin:8px 0}
-#warn{color:var(--bad);white-space:pre-line}
+#pc{display:none}#warn{color:var(--bad);white-space:pre-line}
 #go{width:100%;padding:14px;font-size:1.15rem;font-weight:700;background:var(--deep);color:#fff;border:0}
 #tank{position:relative;height:64px;margin:16px 0;border:2px solid var(--water);border-radius:20px;overflow:hidden;background:var(--card);display:none}
 #fill{position:absolute;inset:0;transform:translateX(-100%);background:var(--water);opacity:.45;transition:transform .3s}
@@ -177,11 +177,27 @@ ol.steps li{display:list-item;flex:1 1 220px;border:1px solid var(--line);border
 .chips{margin:10px 0}.chips button{border:0;border-radius:99px;padding:6px 16px;background:var(--line);color:var(--ink)}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:760px){[data-s]{display:none}}
+.dz{display:block;text-align:center;padding:44px 16px;border:2px dashed var(--water);border-radius:12px;background:var(--card);cursor:pointer}
+.dz b{display:block;font-size:1.25rem}#wdl{display:block;margin-top:8px}
+@media(max-width:760px){nav button{font-size:.75rem!important}}
+/* v9 */
+#hist{overflow-x:auto}
+.ht{width:100%;min-width:560px;border-collapse:collapse}
+.ht th,.ht td{border:1px solid var(--line);padding:8px 10px;vertical-align:middle;overflow-wrap:anywhere}
+.ht th{background:var(--line)}.ht tr.first td{border-top:2px solid var(--water)}
+.ht .btn{margin-top:4px;text-align:left}
+#now{margin-left:auto;text-align:right;line-height:1.25;font-size:.8rem;color:var(--mute)}
+#now b{display:block;color:var(--ink);font-variant-numeric:tabular-nums}
+.hin>#lang{margin-left:8px}
+[data-theme=dark]{--bg:#0a1a3f;--card:#112656;--ink:#eef3ff;--mute:#a9bbe6;--line:#23407d}
+[data-theme=dark] .sea{display:block;height:24vh}
+[data-theme=dark] .sea svg{fill:#3b82f6;opacity:.18}
+@media(max-width:760px){#now{order:4;width:100%;text-align:left;margin:0;font-size:.75rem}#now b{display:inline;margin-left:6px}.hin>#lang{margin-left:auto}}
 </style>
 </head>
 <body>
 <div class="sea"><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C200 20 400 20 600 100S1000 180 1200 100S1600 20 1800 100S2200 180 2400 100V200H0Z"/></svg><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C200 20 400 20 600 100S1000 180 1200 100S1600 20 1800 100S2200 180 2400 100V200H0Z"/></svg><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C200 20 400 20 600 100S1000 180 1200 100S1600 20 1800 100S2200 180 2400 100V200H0Z"/></svg></div>
-<header><div class="hin"><h1>Super PDF Merger</h1><button class="btn btn-outline-primary btn-sm" id="lang">বাংলা</button><button class="btn btn-outline-primary btn-sm" id="theme"></button><div id="guest"><button class="btn btn-sm link" data-s="feats" data-t="nf"></button><button class="btn btn-sm link" data-s="how" data-t="nh"></button><button id="signin" class="btn btn-sm link" data-t="signin"></button><button class="btn btn-sm pill solid" id="join" data-t="create"></button></div><div id="user" hidden><img id="me" class="av" alt=""><b id="who"></b><button id="out" class="btn btn-sm" data-t="out"></button></div></div></header>
+<header><div class="hin"><h1>Super PDF Merger</h1><div id="now"><span></span><b></b></div><button class="btn btn-outline-primary btn-sm" id="lang">বাংলা</button><button class="btn btn-outline-primary btn-sm" id="theme"></button><div id="guest"><button class="btn btn-sm link" data-s="feats" data-t="nf"></button><button class="btn btn-sm link" data-s="how" data-t="nh"></button><button id="signin" class="btn btn-sm link" data-t="signin"></button><button class="btn btn-sm pill solid" id="join" data-t="create"></button></div><div id="user" hidden><img id="me" class="av" alt=""><b id="who"></b><button id="out" class="btn btn-sm" data-t="out"></button></div></div></header>
 <main>
 
 <section id="landing">
@@ -202,10 +218,10 @@ ol.steps li{display:list-item;flex:1 1 220px;border:1px solid var(--line);border
 <p id="amsg" class="info" aria-live="polite"></p>
 </section>
 <div id="app" hidden><div class="shell">
-<nav><button data-go="dash" data-t="dash" data-i="▦"></button><button data-go="merge" data-t="merger" data-i="⧉"></button><button data-go="past" data-t="history" data-i="◷"></button></nav>
+<nav><button data-go="dash" data-t="dash" data-i="▦"></button><button data-go="merge" data-t="merger" data-i="⧉"></button><button data-go="word" data-t="word" data-i="✎"></button><button data-go="past" data-t="history" data-i="◷"></button></nav>
 <div>
 <div data-page="dash"><h2 class="h4" data-t="dash"></h2><div class="stats">
-<div class="panel"><span data-t="sN"></span><b id="sN">0</b></div><div class="panel"><span data-t="sP"></span><b id="sP">0</b></div><div class="panel"><span data-t="sS"></span><b id="sS">0 MB</b></div></div>
+<div class="panel"><span data-t="sN"></span><b id="sN">0</b></div><div class="panel"><span data-t="sP"></span><b id="sP">0</b></div><div class="panel"><span data-t="sS"></span><b id="sS">0 MB</b><small id="quota"></small></div></div>
 <button class="btn btn-primary" data-go="merge" data-t="start" style="margin-top:16px"></button><div class="two"><section class="panel"><h3 class="h6" data-t="recent"></h3><div id="recent"></div></section><section class="panel"><h3 class="h6" id="month"></h3><div id="cal"></div></section></div></div>
 <div data-page="merge" hidden><label id="drop"><b data-t="drop"></b><span data-t="private"></span><input id="pick" type="file" accept=".pdf,application/pdf" multiple></label>
 <p class="info" id="pc"></p>
@@ -213,29 +229,37 @@ ol.steps li{display:list-item;flex:1 1 220px;border:1px solid var(--line);border
 <div class="bar"><button class="btn btn-outline-primary btn-sm" id="sort" data-t="sort"></button><button class="btn btn-outline-primary btn-sm" id="clear" data-t="clear"></button><button class="btn btn-outline-primary btn-sm" id="more" data-t="more"></button>
 <button class="btn btn-outline-primary btn-sm" data-v="list" data-t="vl"></button><button class="btn btn-outline-primary btn-sm" data-v="grid" data-t="vg"></button><button class="btn btn-outline-primary btn-sm" data-v="big" data-t="vb"></button></div>
 <ol id="list"></ol>
-<button class="btn btn-primary" id="go" data-t="go" disabled></button>
+<input id="person" class="form-control" data-p="person"><button class="btn btn-primary" id="go" data-t="go" disabled></button>
 <div id="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle id="arc" cx="60" cy="60" r="50"/></svg><div id="clock" role="timer"></div></div>
 <div id="tank"><div id="fill"></div><div id="pct"></div></div>
 <p class="info" id="status" aria-live="polite"></p>
 <p id="warn"></p>
 <button class="btn" id="again" data-t="again" hidden></button>
-<div id="savebox" class="panel" hidden><input id="person" class="form-control" data-p="person"><button id="save" class="btn btn-primary" data-t="save"></button></div>
+<div id="savebox" hidden></div>
 </div>
-<section class="panel" data-page="past" hidden><h2 class="h5" data-t="history"></h2><input id="q" class="form-control" data-p="search"><div class="bar chips"><button data-f="0" data-t="all" aria-pressed="true"></button><button data-f="1" data-t="today"></button><button data-f="7" data-t="week"></button></div><div id="hist"></div></section>
+<div data-page="word" hidden><h2 class="h4" data-t="word"></h2>
+<label class="dz"><b data-t="wdrop"></b><span data-t="private"></span><input id="wpick" type="file" accept=".pdf,application/pdf" hidden></label>
+<p class="info" id="wname"></p>
+<div class="panel"><label><input type="radio" name="wm" value="text" checked> <span data-t="wtext"></span></label><br><label><input type="radio" name="wm" value="img"> <span data-t="wimg"></span></label></div>
+<button class="btn btn-primary" id="wgo" data-t="wgo" disabled></button>
+<p class="info" id="wst" aria-live="polite"></p>
+<a class="btn btn-success" id="wdl" data-t="wdl" hidden></a></div>
+<section class="panel" data-page="past" hidden><h2 class="h5" data-t="history"></h2><button class="btn btn-outline-primary btn-sm" id="folder" data-t="folder"></button> <span class="info" id="fname"></span><input id="q" class="form-control" data-p="search"><div class="bar chips"><button data-f="0" data-t="all" aria-pressed="true"></button><button data-f="1" data-t="today"></button><button data-f="7" data-t="week"></button></div><div id="hist"></div></section>
 </div></div></div>
 <dialog id="dlg"><h2 class="h5" id="dmsg"></h2><div class="bar"><button class="btn btn-outline-primary" id="no" data-t="no"></button><button class="btn btn-primary" id="yes" data-t="yes" style="width:auto"></button></div></dialog>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const T={
-en:{nf:"Features",nh:"How it works",h1:"Add your PDFs",h2:"Arrange them in order",h3:"Merge and download",search:"Search by name",all:"All",today:"Today",week:"Last 7 days",nomatch:"No matches.",create:"Create free account",hero:"Every page, one document",lead:"Merge hundreds of PDFs on your own computer. Nothing is uploaded and nothing is compressed.",f1:"Private",d1:"Your files stay on this device.",f2:"Original quality",d2:"Pages are copied without recompression.",f3:"Saved history",d3:"Find past merges by date and name.",recent:"Recent saves",dash:"Dashboard",merger:"PDF Merger",sN:"Saved merges",sP:"Saved pages",sS:"Storage used",start:"Start merging",yes:"Confirm",no:"Cancel",qMerge:"Merge these files now?",qClear:"Remove all files from the list?",qOut:"Sign out?",qDel:"Delete this saved PDF permanently?",tag:"Merge PDFs on your computer, no compression",note:"Accounts live only in this browser. Passwords are salted and hashed (PBKDF2); nothing is sent anywhere.",welcome:"Your account",email:"Email address",pass:"Password (6+ characters)",uname:"Username",dp:"Profile picture",signin:"Sign in",signup:"Sign up",toUp:"Create an account",toIn:"I have an account",out:"Sign out",person:"Person name",save:"Save to history",history:"History",none:"Nothing saved yet.",dl:"Download",del:"Delete",saved:"Saved.",nosave:"Could not save. Browser storage may be full.",bad:"Wrong email or password.",fill:"Enter a valid email, username and a password of 6+ characters.",taken:"This email already has an account.",more:"+ Add more PDFs",vl:"List",vg:"Grid",vb:"Large preview",drop:"Drop PDFs here or click to choose",private:"Files stay on this computer. No compression.",sort:"Sort by name",clear:"Remove all",go:"Merge and download",again:"⬇ Download PDF",dark:"Dark",light:"Light",
+en:{cNo:"No.",cOut:"Merged PDF",cDate:"Date and time",avail:"available",saving:"Saving to history. Keep this tab open.",folder:"Also copy to a folder on this PC",nofolder:"Saved in the browser, but the folder copy failed.",nopick:"This browser cannot write to folders. Use Chrome or Edge on a computer.",orig:"Original files",word:"PDF to Word",wdrop:"Drop a PDF here or click to choose",wtext:"Editable text (layout may change, pictures are left out)",wimg:"Same look (each page as a picture, text not editable)",wgo:"Convert to Word",wdl:"Download Word file",wpage:"Converting page",wdone:"Done. Download started.",notext:"No text found. This looks like a scanned PDF. Choose Same look.",wfail:"Conversion failed. The PDF may be locked, damaged or too large.",nf:"Features",nh:"How it works",h1:"Add your PDFs",h2:"Arrange them in order",h3:"Merge and download",search:"Search by name",all:"All",today:"Today",week:"Last 7 days",nomatch:"No matches.",create:"Create free account",hero:"Every page, one document",lead:"Merge hundreds of PDFs on your own computer. Nothing is uploaded and nothing is compressed.",f1:"Private",d1:"Your files stay on this device.",f2:"Original quality",d2:"Pages are copied without recompression.",f3:"Saved history",d3:"Find past merges by date and name.",recent:"Recent saves",dash:"Dashboard",merger:"PDF Merger",sN:"Saved merges",sP:"Saved pages",sS:"Storage used",start:"Start merging",yes:"Confirm",no:"Cancel",qMerge:"Merge these files now?",qClear:"Remove all files from the list?",qOut:"Sign out?",qDel:"Delete this saved PDF permanently?",tag:"Merge PDFs on your computer, no compression",note:"Accounts live only in this browser. Passwords are salted and hashed (PBKDF2); nothing is sent anywhere.",welcome:"Your account",email:"Email address",pass:"Password (6+ characters)",uname:"Username",dp:"Profile picture",signin:"Sign in",signup:"Sign up",toUp:"Create an account",toIn:"I have an account",out:"Sign out",person:"Person name (optional)",save:"Save to history",history:"History",none:"Nothing saved yet.",dl:"Download",del:"Delete",saved:"Saved.",nosave:"Could not save. Browser storage may be full.",bad:"Wrong email or password.",fill:"Enter a valid email, username and a password of 6+ characters.",taken:"This email is already used. Sign in with your password.",more:"+ Add more PDFs",vl:"List",vg:"Grid",vb:"Large preview",drop:"Drop PDFs here or click to choose",private:"Files stay on this computer. No compression.",sort:"Sort by name",clear:"Remove all",go:"Merge and download",again:"⬇ Download PDF",dark:"Dark",light:"Light",
 pc:(c,m)=>`Your computer: ${c} processor threads, about ${m} GB RAM${m>=8?" or more":""}`,
 sum:(n,mb,b,t)=>`${n} files, ${mb} MB, ${b} batches. Estimated time: about ${t}`,
 run:(b,B,i,n,t)=>`Batch ${b} of ${B}: file ${i} of ${n}. About ${t} left`,
 save:"Writing the merged PDF. Please keep this tab open.",done:(p,mb,t)=>`Done. ${p} pages, ${mb} MB, took ${t}. Download started.`,
 big:"This is very large for your RAM. The browser may run out of memory. If it does, merge in two or three parts.",
 skip:"NOT included (damaged or password protected):",fail:"Merge failed, most likely not enough memory. Try fewer files.",net:"Could not load the PDF engine. Connect to the internet and reload.",s:"sec",m:"min"},
-bn:{nf:"ফিচার",nh:"যেভাবে কাজ করে",h1:"PDF যোগ করুন",h2:"ক্রম ঠিক করুন",h3:"মার্জ করে ডাউনলোড করুন",search:"নাম দিয়ে খুঁজুন",all:"সব",today:"আজ",week:"গত ৭ দিন",nomatch:"কিছু মেলেনি।",create:"ফ্রি অ্যাকাউন্ট খুলুন",hero:"সব পৃষ্ঠা, এক ডকুমেন্টে",lead:"নিজের কম্পিউটারেই শত শত PDF মার্জ করুন। কিছু আপলোড বা কম্প্রেস হয় না।",f1:"ব্যক্তিগত",d1:"ফাইল এই ডিভাইসেই থাকে।",f2:"আসল মান",d2:"নতুন করে কম্প্রেস না করেই পৃষ্ঠা কপি হয়।",f3:"সেভ করা হিস্টোরি",d3:"তারিখ ও নাম দিয়ে পুরনো মার্জ খুঁজুন।",recent:"সাম্প্রতিক সেভ",dash:"ড্যাশবোর্ড",merger:"PDF মার্জার",sN:"সেভ করা মার্জ",sP:"সেভ করা পৃষ্ঠা",sS:"ব্যবহৃত স্টোরেজ",start:"মার্জ শুরু করুন",yes:"নিশ্চিত করুন",no:"বাতিল",qMerge:"এখন ফাইলগুলো মার্জ করবেন?",qClear:"তালিকার সব ফাইল সরাবেন?",qOut:"সাইন আউট করবেন?",qDel:"সেভ করা PDF স্থায়ীভাবে মুছবেন?",tag:"আপনার কম্পিউটারেই PDF মার্জ করুন, কম্প্রেশন ছাড়া",note:"অ্যাকাউন্ট শুধু এই ব্রাউজারেই থাকে। পাসওয়ার্ড সল্ট ও হ্যাশ করা হয় (PBKDF2); কোথাও কিছু পাঠানো হয় না।",welcome:"আপনার অ্যাকাউন্ট",email:"ইমেইল ঠিকানা",pass:"পাসওয়ার্ড (৬+ অক্ষর)",uname:"ইউজারনেম",dp:"প্রোফাইল ছবি",signin:"সাইন ইন",signup:"সাইন আপ",toUp:"নতুন অ্যাকাউন্ট খুলুন",toIn:"আমার অ্যাকাউন্ট আছে",out:"সাইন আউট",person:"ব্যক্তির নাম",save:"হিস্টোরিতে সেভ করুন",history:"হিস্টোরি",none:"এখনো কিছু সেভ হয়নি।",dl:"ডাউনলোড",del:"মুছুন",saved:"সেভ হয়েছে।",nosave:"সেভ হয়নি। ব্রাউজার স্টোরেজ ভরা থাকতে পারে।",bad:"ইমেইল বা পাসওয়ার্ড ভুল।",fill:"সঠিক ইমেইল, ইউজারনেম ও ৬+ অক্ষরের পাসওয়ার্ড দিন।",taken:"এই ইমেইলে আগেই অ্যাকাউন্ট আছে।",more:"+ আরও PDF যোগ করুন",vl:"তালিকা",vg:"গ্রিড",vb:"বড় প্রিভিউ",drop:"এখানে PDF ছাড়ুন অথবা ক্লিক করে বাছাই করুন",private:"ফাইল আপনার কম্পিউটারেই থাকবে। কোনো কম্প্রেশন নেই।",sort:"নাম অনুযায়ী সাজান",clear:"সব মুছুন",go:"মার্জ করে ডাউনলোড করুন",again:"⬇ PDF ডাউনলোড করুন",dark:"ডার্ক",light:"লাইট",
+bn:{cNo:"ক্রমিক",cOut:"মার্জ করা PDF",cDate:"তারিখ ও সময়",avail:"ব্যবহারযোগ্য",saving:"হিস্টোরিতে সেভ হচ্ছে। ট্যাব খোলা রাখুন।",folder:"এই পিসির একটি ফোল্ডারেও কপি রাখুন",nofolder:"ব্রাউজারে সেভ হয়েছে, কিন্তু ফোল্ডারে কপি হয়নি।",nopick:"এই ব্রাউজার ফোল্ডারে লিখতে পারে না। কম্পিউটারে Chrome বা Edge ব্যবহার করুন।",orig:"মূল ফাইল",word:"PDF থেকে Word",wdrop:"এখানে একটি PDF ছাড়ুন অথবা ক্লিক করুন",wtext:"এডিট করা যায় এমন লেখা (লেআউট বদলাতে পারে, ছবি থাকবে না)",wimg:"একই চেহারা (প্রতিটি পৃষ্ঠা ছবি, লেখা এডিট হবে না)",wgo:"Word-এ রূপান্তর করুন",wdl:"Word ফাইল ডাউনলোড",wpage:"রূপান্তর হচ্ছে, পৃষ্ঠা",wdone:"সম্পন্ন। ডাউনলোড শুরু হয়েছে।",notext:"কোনো লেখা পাওয়া যায়নি। এটি স্ক্যান করা PDF মনে হচ্ছে। একই চেহারা বেছে নিন।",wfail:"রূপান্তর ব্যর্থ। PDF লক করা, নষ্ট বা খুব বড় হতে পারে।",nf:"ফিচার",nh:"যেভাবে কাজ করে",h1:"PDF যোগ করুন",h2:"ক্রম ঠিক করুন",h3:"মার্জ করে ডাউনলোড করুন",search:"নাম দিয়ে খুঁজুন",all:"সব",today:"আজ",week:"গত ৭ দিন",nomatch:"কিছু মেলেনি।",create:"ফ্রি অ্যাকাউন্ট খুলুন",hero:"সব পৃষ্ঠা, এক ডকুমেন্টে",lead:"নিজের কম্পিউটারেই শত শত PDF মার্জ করুন। কিছু আপলোড বা কম্প্রেস হয় না।",f1:"ব্যক্তিগত",d1:"ফাইল এই ডিভাইসেই থাকে।",f2:"আসল মান",d2:"নতুন করে কম্প্রেস না করেই পৃষ্ঠা কপি হয়।",f3:"সেভ করা হিস্টোরি",d3:"তারিখ ও নাম দিয়ে পুরনো মার্জ খুঁজুন।",recent:"সাম্প্রতিক সেভ",dash:"ড্যাশবোর্ড",merger:"PDF মার্জার",sN:"সেভ করা মার্জ",sP:"সেভ করা পৃষ্ঠা",sS:"ব্যবহৃত স্টোরেজ",start:"মার্জ শুরু করুন",yes:"নিশ্চিত করুন",no:"বাতিল",qMerge:"এখন ফাইলগুলো মার্জ করবেন?",qClear:"তালিকার সব ফাইল সরাবেন?",qOut:"সাইন আউট করবেন?",qDel:"সেভ করা PDF স্থায়ীভাবে মুছবেন?",tag:"আপনার কম্পিউটারেই PDF মার্জ করুন, কম্প্রেশন ছাড়া",note:"অ্যাকাউন্ট শুধু এই ব্রাউজারেই থাকে। পাসওয়ার্ড সল্ট ও হ্যাশ করা হয় (PBKDF2); কোথাও কিছু পাঠানো হয় না।",welcome:"আপনার অ্যাকাউন্ট",email:"ইমেইল ঠিকানা",pass:"পাসওয়ার্ড (৬+ অক্ষর)",uname:"ইউজারনেম",dp:"প্রোফাইল ছবি",signin:"সাইন ইন",signup:"সাইন আপ",toUp:"নতুন অ্যাকাউন্ট খুলুন",toIn:"আমার অ্যাকাউন্ট আছে",out:"সাইন আউট",person:"ব্যক্তির নাম (ঐচ্ছিক)",save:"হিস্টোরিতে সেভ করুন",history:"হিস্টোরি",none:"এখনো কিছু সেভ হয়নি।",dl:"ডাউনলোড",del:"মুছুন",saved:"সেভ হয়েছে।",nosave:"সেভ হয়নি। ব্রাউজার স্টোরেজ ভরা থাকতে পারে।",bad:"ইমেইল বা পাসওয়ার্ড ভুল।",fill:"সঠিক ইমেইল, ইউজারনেম ও ৬+ অক্ষরের পাসওয়ার্ড দিন।",taken:"এই ইমেইল আগেই ব্যবহার হয়েছে। পাসওয়ার্ড দিয়ে সাইন ইন করুন।",more:"+ আরও PDF যোগ করুন",vl:"তালিকা",vg:"গ্রিড",vb:"বড় প্রিভিউ",drop:"এখানে PDF ছাড়ুন অথবা ক্লিক করে বাছাই করুন",private:"ফাইল আপনার কম্পিউটারেই থাকবে। কোনো কম্প্রেশন নেই।",sort:"নাম অনুযায়ী সাজান",clear:"সব মুছুন",go:"মার্জ করে ডাউনলোড করুন",again:"⬇ PDF ডাউনলোড করুন",dark:"ডার্ক",light:"লাইট",
 pc:(c,m)=>`আপনার কম্পিউটার: ${c}টি প্রসেসর থ্রেড, প্রায় ${m} GB${m>=8?" বা বেশি":""} RAM`,
 sum:(n,mb,b,t)=>`${n}টি ফাইল, ${mb} MB, ${b}টি ব্যাচ। আনুমানিক সময়: প্রায় ${t}`,
 run:(b,B,i,n,t)=>`ব্যাচ ${b}/${B}: ফাইল ${i}/${n}। আর প্রায় ${t}`,
@@ -323,7 +347,9 @@ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v
 $("pick").onchange=e=>{add(e.target.files);e.target.value=""};
 addEventListener("dragover",e=>{e.preventDefault();$("drop").classList.add("over")});
 addEventListener("dragleave",()=>$("drop").classList.remove("over"));
-addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");add(e.dataTransfer.files)});
+addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");$("drop").classList.remove("over");
+  if(!user)return;
+  if(!document.querySelector('[data-page="word"]').hidden)wset(e.dataTransfer.files[0]);else add(e.dataTransfer.files)});
 $("sort").onclick=()=>{files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));render()};
 $("clear").onclick=()=>{files=[];render()};
 $("lang").onclick=()=>{lang=lang=="en"?"bn":"en";document.documentElement.lang=lang;render();history_()};
@@ -354,7 +380,7 @@ function worker(){
 function download(){const a=document.createElement("a");a.href=url;a.download="merged.pdf";document.body.append(a);a.click();a.remove()}
 $("again").onclick=download;
 $("go").onclick=()=>{
-  const groups=batches(),n=files.length,all=total(),start=performance.now();
+  const groups=batches(),originals=files.slice(),owner=user.email,person=$("person").value.trim()||files[0].name.replace(/\.pdf$/i,""),n=files.length,all=total(),start=performance.now();
   const w=new Worker(URL.createObjectURL(new Blob([`(${worker})()`],{type:"text/javascript"})));
   busy=true;$("again").hidden=true;$("savebox").hidden=true;$("warn").textContent="";$("tank").style.display="block";
   if(url)URL.revokeObjectURL(url);
@@ -376,7 +402,7 @@ $("go").onclick=()=>{
     }else if(m.type=="save"){progress(92);$("status").textContent=t().save}
     else if(m.type=="done"){
       url=URL.createObjectURL(new Blob([m.data],{type:"application/pdf"}));
-      stop(true);download();progress(100);last={blob:new Blob([m.data],{type:"application/pdf"}),pages:m.pages};$("savebox").hidden=false;$("again").hidden=false;
+      stop(true);download();progress(100);keep({email:owner,person,time:Date.now(),pages:m.pages,blob:new Blob([m.data],{type:"application/pdf"}),files:originals});$("person").value="";$("again").hidden=false;
       $("status").textContent=t().done(m.pages,MB(m.data.length),time(secs));
       end();$("warn").textContent=skippedText(m.skipped);
     }else{
@@ -401,7 +427,7 @@ async function hash(pass,salt){
 }
 function store(v){try{v?localStorage.setItem("spm",v):localStorage.removeItem("spm")}catch(x){}}
 function enter(u){
-  user=u;store(u.email);$("landing").hidden=true;$("guest").hidden=true;go("dash");document.querySelector("main").classList.add("in");document.querySelector("h1").hidden=false;$("auth").hidden=true;$("app").hidden=false;$("user").hidden=false;$("who").textContent=u.name;$("who").title=u.email;
+  user=u;store(u.email);$("fname").textContent=u.dir?.name||"";$("landing").hidden=true;$("guest").hidden=true;go("dash");document.querySelector("main").classList.add("in");document.querySelector("h1").hidden=false;$("auth").hidden=true;$("app").hidden=false;$("user").hidden=false;$("who").textContent=u.name;$("who").title=u.email;
   if($("me").src)URL.revokeObjectURL($("me").src);
   if(u.dp){$("me").src=URL.createObjectURL(u.dp);$("me").hidden=false}else{$("me").removeAttribute("src");$("me").hidden=true}
   history_();
@@ -413,7 +439,7 @@ $("enter").onclick=async()=>{
   if(!/^\S+@\S+\.\S+$/.test(email)||pass.length<6||(signup&&!name))return say("fill");
   let u=await db("users","readonly",o=>o.get(email));
   if(signup){
-    if(u)return say("taken");
+    if(u){$("tin").click();return say("taken")}
     const salt=crypto.getRandomValues(new Uint8Array(16));
     u={email,name,salt,hash:await hash(pass,salt),dp:$("dp").files[0]||null,created:Date.now()};
     await db("users","readwrite",o=>o.add(u));
@@ -421,34 +447,65 @@ $("enter").onclick=async()=>{
   $("pass").value="";$("amsg").textContent="";enter(u);
 };
 $("pass").onkeydown=e=>{if(e.key=="Enter")$("enter").click()};
-$("out").onclick=()=>{user=null;last=null;store();files=[];if(url)URL.revokeObjectURL(url);url=null;
+$("out").onclick=()=>{$("person").value=$("q").value="";$("hist").replaceChildren();$("recent").replaceChildren();wfile=null;wreset();$("wname").textContent="";$("wgo").disabled=true;user=null;last=null;store();files=[];if(url)URL.revokeObjectURL(url);url=null;
   ["again","savebox","app","user"].forEach(i=>$(i).hidden=true);$("timer").style.display=$("tank").style.display="none";$("status").textContent=$("warn").textContent="";$("auth").hidden=true;$("landing").hidden=false;render()};
-$("save").onclick=async()=>{
-  const person=$("person").value.trim()||"merged";
-  try{await db("history","readwrite",o=>o.add({email:user.email,person,time:Date.now(),blob:last.blob,pages:last.pages}));
-    $("person").value="";$("savebox").hidden=true;$("status").textContent=t().saved;history_()}
-  catch(x){$("warn").textContent=t().nosave}
+function save(blob,name){
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+const safe=n=>n.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").replace(/[. ]+$/,"").slice(0,80)||"file";
+async function keep(rec){
+  navigator.storage?.persist?.();
+  const say=(k,m)=>{if(user?.email===rec.email)$(k).textContent=m};
+  say("status",t().saving);
+  try{await db("history","readwrite",o=>o.add(rec));say("status",t().saved);history_()}
+  catch(x){say("warn",t().nosave)}
+  const dir=user?.email===rec.email&&user.dir;
+  if(!dir)return;
+  try{
+    if(await dir.queryPermission({mode:"readwrite"})!="granted")throw 0;
+    const sub=await dir.getDirectoryHandle(rec.time+"-"+safe(rec.person),{create:true});
+    const put=async(n,b)=>{const w=await(await sub.getFileHandle(n,{create:true})).createWritable();await w.write(b);await w.close()};
+    await put("merged.pdf",rec.blob);
+    for(const [i,f] of rec.files.entries())await put((i+1)+"-"+safe(f.name.replace(/\.pdf$/i,""))+".pdf",f);
+  }catch(x){say("warn",t().nofolder)}
+}
+$("folder").onclick=async()=>{
+  if(!window.showDirectoryPicker){$("fname").textContent=t().nopick;return}
+  try{const dir=await showDirectoryPicker({mode:"readwrite"});user.dir=dir;await db("users","readwrite",o=>o.put(user));$("fname").textContent=dir.name}catch(x){}
 };
 async function history_(){
   if(!user)return;
   const me=user.email,rows=await db("history","readonly",o=>o.index("email").getAll(me));
   if(user?.email!==me)return;
-  const loc=lang=="bn"?"bn-BD":"en-GB",box=document.createDocumentFragment();let day="";
+  const loc=lang=="bn"?"bn-BD":"en-GB",box=document.createDocumentFragment();
   const since=range?new Date().setHours(0,0,0,0)-(range-1)*864e5:0,word=$("q").value.trim().toLowerCase();
   rows.sort((a,b)=>b.time-a.time);
   const shown=rows.filter(h=>h.time>=since&&h.person.toLowerCase().includes(word));
-  for(const h of shown){
-    const d=new Date(h.time),ds=d.toLocaleDateString(loc,{dateStyle:"full"});
-    if(ds!=day){const x=document.createElement("h3");x.className="h6 mt-3";x.textContent=day=ds;box.append(x)}
-    const row=document.createElement("div");row.className="bar mb-2";
-    const info=document.createElement("span");info.style.flex="1";info.textContent=`${h.person}, ${d.toLocaleTimeString(loc)}, ${h.pages} p, ${MB(h.blob.size)} MB`;row.append(info);
-    for(const [k,cls,fn] of [["dl","btn-success",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(h.blob);a.download=h.person+".pdf";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}],["del","btn-outline-danger",async()=>{if(!await ask(t().qDel))return;await db("history","readwrite",o=>o.delete(h.id));history_()}]]){
-      const b=document.createElement("button");b.className="btn btn-sm "+cls;b.textContent=t()[k];b.onclick=fn;row.append(b)}
-    box.append(row);
+  const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+  const btn=(text,cls,fn)=>{const b=el("button",text,"btn btn-sm text-break "+cls);b.onclick=fn;return b};
+  if(shown.length){
+    const table=el("table",undefined,"ht"),head=table.createTHead().insertRow(),body=table.createTBody();
+    for(const k of ["cNo","orig","cOut","cDate"])head.append(el("th",t()[k]));
+    for(const h of shown){
+      const inputs=h.files?.length?h.files:[null];
+      inputs.forEach((f,i)=>{
+        const tr=body.insertRow();
+        const span=(node)=>{const td=tr.insertCell();td.rowSpan=inputs.length;td.append(...node);return td};
+        if(!i){tr.className="first";span([String(rows.length-rows.indexOf(h))])}
+        const td=tr.insertCell();td.append(f?btn((i+1)+". "+f.name,"btn-outline-primary",()=>save(f,f.name)):"—");
+        if(!i){
+          span([el("b",h.person),el("div",`${h.pages} p, ${MB(h.blob.size)} MB`),btn(t().dl,"btn-success",()=>save(h.blob,safe(h.person)+".pdf"))]);
+          const d=new Date(h.time);
+          span([el("div",d.toLocaleDateString(loc,{day:"2-digit",month:"2-digit",year:"numeric"})),el("div",d.toLocaleTimeString(loc)),btn(t().del,"btn-outline-danger",async()=>{if(!await ask(t().qDel))return;await db("history","readwrite",o=>o.delete(h.id));history_()})]);
+        }
+      });
+    }
+    box.append(table);
   }
-  $("sN").textContent=rows.length;$("sP").textContent=rows.reduce((a,h)=>a+h.pages,0);$("sS").textContent=MB(rows.reduce((a,h)=>a+h.blob.size,0))+" MB";
-  $("recent").replaceChildren(...(rows.length?rows.slice(0,5).map(h=>{const d=document.createElement("div");d.className="rec";const a=document.createElement("span"),b=document.createElement("span");a.textContent=h.person;b.textContent=new Date(h.time).toLocaleString(loc);d.append(a,b);return d}):[t().none]));
+  $("sN").textContent=rows.length;$("sP").textContent=rows.reduce((a,h)=>a+h.pages,0);$("sS").textContent=MB(rows.reduce((a,h)=>a+h.blob.size+(h.files||[]).reduce((x,f)=>x+f.size,0),0))+" MB";
+  $("recent").replaceChildren(...(rows.length?rows.slice(0,5).map(h=>{const d=document.createElement("div");d.className="rec";const a=document.createElement("span"),b=document.createElement("span");a.textContent=h.person;b.textContent=new Date(h.time).toLocaleString(loc);const g=document.createElement("button");g.className="btn btn-sm btn-success";g.textContent=t().dl;g.onclick=()=>save(h.blob,safe(h.person)+".pdf");d.append(a,b,g);return d}):[t().none]));
   const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),marked=new Set(rows.map(h=>new Date(h.time).toDateString()));
+  navigator.storage?.estimate?.().then(e=>$("quota").textContent=` / ${(e.quota/1073741824).toFixed(1)} GB ${t().avail}`);
   $("month").textContent=now.toLocaleDateString(loc,{month:"long",year:"numeric"});
   $("cal").replaceChildren(...Array.from({length:new Date(y,mo,1).getDay()},()=>document.createElement("i")),...Array.from({length:new Date(y,mo+1,0).getDate()},(_,n)=>{const c=document.createElement("i"),d=new Date(y,mo,n+1);c.textContent=(n+1).toLocaleString(loc);if(marked.has(d.toDateString()))c.className="has";if(n+1==now.getDate())c.classList.add("today");return c}));
   $("hist").replaceChildren(shown.length?box:rows.length?t().nomatch:t().none);
@@ -462,7 +519,7 @@ function ask(msg){
   const d=$("dlg");$("dmsg").textContent=msg;d.returnValue="";d.showModal();
   return new Promise(ok=>d.onclose=()=>ok(d.returnValue=="y"));
 }
-$("yes").onclick=()=>$("dlg").close("y");$("no").onclick=()=>$("dlg").close();
+$("yes").onclick=()=>{user?.dir?.requestPermission({mode:"readwrite"}).catch(()=>{});$("dlg").close("y")};$("no").onclick=()=>$("dlg").close();
 for(const [id,q] of [["go","qMerge"],["clear","qClear"],["out","qOut"]]){
   const run=$(id).onclick;$(id).onclick=async()=>{if(await ask(t()[q]))run()};
 }
@@ -473,6 +530,81 @@ $("have").onclick=()=>openAuth(false);
 document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{$("auth").hidden=true;$("landing").hidden=false;$(b.dataset.s).scrollIntoView({behavior:"smooth",block:"center"})});
 $("q").oninput=()=>history_();
 document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{range=+b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x==b));history_()});
+// PDF to Word
+let wfile=null,wbusy=false,wurl=null;
+function wreset(){$("wst").textContent="";$("wdl").hidden=true;if(wurl)URL.revokeObjectURL(wurl);wurl=null}
+function wset(f){
+  if(wbusy||!f||!(/\.pdf$/i.test(f.name)||f.type=="application/pdf"))return;
+  wfile=f;wreset();$("wname").textContent=f.name+" ("+MB(f.size)+" MB)";$("wgo").disabled=false;
+}
+$("wpick").onchange=e=>{wset(e.target.files[0]);e.target.value=""};
+const xml=v=>v.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+const HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',REL="http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
+function lines(items){
+  const rows=[];
+  for(const it of items){
+    if(!it.str)continue;
+    const x=it.transform[4],y=it.transform[5],size=Math.hypot(it.transform[2],it.transform[3])||11;
+    let row=rows.find(r=>Math.abs(r.y-y)<size*.4);
+    if(!row)rows.push(row={y,size,parts:[]});
+    row.parts.push({x,w:it.width,s:it.str});
+  }
+  return rows.sort((a,b)=>b.y-a.y).map(r=>{let text="",end=null;
+    for(const p of r.parts.sort((a,b)=>a.x-b.x)){if(end!==null&&p.x-end>r.size*.2&&!text.endsWith(" "))text+=p.x-end>r.size*2?"\t":" ";text+=p.s;end=p.x+p.w}
+    return{text,size:r.size,x:r.parts[0].x}}).filter(l=>l.text.trim());
+}
+async function convert(){
+  const mode=document.querySelector('[name=wm]:checked').value,zip=new JSZip(),src=URL.createObjectURL(wfile),task=pdfjsLib.getDocument(src);
+  try{
+    const pdf=await task.promise;let body="",rels="",found=0;
+    for(let n=1;n<=pdf.numPages;n++){
+      $("wst").textContent=t().wpage+" "+n+" / "+pdf.numPages;
+      const page=await pdf.getPage(n),v=page.getViewport({scale:1}),W=Math.round(v.width*20),H=Math.round(v.height*20);
+      const m=mode=="img"?0:1000;
+      const sect=`<w:sectPr><w:pgSz w:w="${W}" w:h="${H}"/><w:pgMar w:top="${m}" w:right="${m}" w:bottom="${m}" w:left="${m}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>`;
+      let part="";
+      if(mode=="img"){
+        const vp=page.getViewport({scale:2}),c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;
+        await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+        const png=await new Promise(ok=>c.toBlob(ok,"image/png"));
+        if(!png)throw Error("canvas");
+        zip.file(`word/media/p${n}.png`,png);c.width=0;found++;
+        rels+=`<Relationship Id="p${n}" Type="${REL}image" Target="media/p${n}.png"/>`;
+        const cx=Math.round(v.width*12700*.98),cy=Math.round(v.height*12700*.98);
+        part=`<w:r><w:drawing><wp:inline><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="p${n}"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="p${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="p${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+        part=`<w:p><w:pPr><w:spacing w:after="0"/>${n<pdf.numPages?sect:""}</w:pPr>${part}</w:p>`;
+        if(n==pdf.numPages)part+=sect;
+      }else{
+        const ls=lines((await page.getTextContent()).items);found+=ls.length;
+        part=ls.map(l=>{const sz=Math.max(12,Math.round(l.size*2));return `<w:p><w:pPr><w:spacing w:after="40"/><w:ind w:left="${Math.max(0,Math.round(l.x*20)-m)}"/></w:pPr><w:r><w:rPr><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xml(l.text)}</w:t></w:r></w:p>`}).join("");
+        part+=n<pdf.numPages?`<w:p><w:pPr>${sect}</w:pPr></w:p>`:sect;
+      }
+      body+=part;page.cleanup();
+    }
+    if(!found)throw Error("notext");
+    zip.file("[Content_Types].xml",HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+    zip.file("_rels/.rels",HEAD+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="d" Type="${REL}officeDocument" Target="word/document.xml"/></Relationships>`);
+    zip.file("word/_rels/document.xml.rels",HEAD+`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`);
+    zip.file("word/document.xml",HEAD+`<w:document ${NS}><w:body>${body}</w:body></w:document>`);
+    return await zip.generateAsync({type:"blob",compression:"DEFLATE",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+  }finally{await task.destroy();URL.revokeObjectURL(src)}
+}
+$("wgo").onclick=async()=>{
+  if(!window.JSZip||!window.pdfjsLib){$("wst").textContent=t().net;return}
+  wbusy=true;wreset();$("wgo").disabled=$("wpick").disabled=true;const owner=user?.email;
+  try{
+    const blob=await convert();
+    if(user?.email===owner){wurl=URL.createObjectURL(blob);const a=$("wdl");a.href=wurl;a.download=wfile.name.replace(/\.pdf$/i,"")+".docx";a.hidden=false;a.click();$("wst").textContent=t().wdone}
+  }catch(x){if(user?.email===owner)$("wst").textContent=x.message=="notext"?t().notext:t().wfail}
+  wbusy=false;$("wpick").disabled=false;$("wgo").disabled=!wfile;
+};
+function clock(){
+  const d=new Date(),loc=lang=="bn"?"bn-BD":"en-GB",[day,time]=$("now").children;
+  day.textContent=d.toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  time.textContent=d.toLocaleTimeString(loc,{hour12:true});
+}
+clock();setInterval(clock,1000);
 (async()=>{let e;try{e=localStorage.getItem("spm")}catch(x){}
   if(e){const u=await db("users","readonly",o=>o.get(e));if(u)enter(u)}})();
 </script>
