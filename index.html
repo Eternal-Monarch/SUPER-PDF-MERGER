@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Super PDF Merger</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hind+Siliguri:wght@400;600&display=swap">
 <style>
-:root{--bg:#e8f4f6;--card:#fff;--ink:#08303a;--mute:#4d6f78;--water:#0891a8;--deep:#05687d;--line:#c5dfe4;--bad:#b3261e;color-scheme:light}
-[data-theme=dark]{--bg:#04171d;--card:#0a2630;--ink:#e2f4f7;--mute:#93b9c2;--water:#22b8cf;--deep:#0d8aa0;--line:#174450;--bad:#ff8a80;color-scheme:dark}
+:root{--bg:#faf6ea;--card:#fffdf7;--ink:#2b2110;--mute:#776a4c;--water:#c9971c;--deep:#85610a;--line:#eadfbd;--bad:#b3261e;color-scheme:light}
+[data-theme=dark]{--bg:#0e0b05;--card:#1b160b;--ink:#f8edd0;--mute:#bfae84;--water:#e0b03a;--deep:#d9aa35;--line:#41351a;--bad:#ff8a80;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Hind Siliguri","Noto Sans Bengali",sans-serif;overflow-x:hidden}
-.sea{position:fixed;inset:auto 0 0;height:30vh;pointer-events:none;overflow:hidden}
-.sea i{position:absolute;left:-75vw;top:55%;width:250vw;height:250vw;border-radius:43%;background:var(--water);opacity:.13;animation:spin 18s linear infinite;will-change:transform}
-.sea i+i{border-radius:40%;top:64%;animation-duration:26s}
-@keyframes spin{to{transform:rotate(360deg)}}
+.sea{position:fixed;inset:auto 0 0;height:28vh;pointer-events:none;overflow:hidden}
+.sea svg{position:absolute;bottom:0;left:0;width:200%;height:100%;fill:#d4a52c;opacity:.11;animation:flow 22s linear infinite}
+.sea svg+svg{height:75%;animation:flow 15s linear infinite reverse}
+.sea svg+svg+svg{height:55%;opacity:.16;animation-duration:28s;animation-direction:normal}
+@keyframes flow{to{transform:translateX(-50%)}}
 main{position:relative;max-width:760px;margin:auto;padding:20px 16px 120px}
 header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 h1{margin:0 auto 0 0;font-size:1.6rem}
@@ -33,8 +36,8 @@ ol{list-style:none;padding:0;max-height:46vh;overflow:auto}
 li{display:flex;gap:6px;align-items:center;background:var(--card);border-bottom:1px solid var(--line);padding:6px 10px;content-visibility:auto;contain-intrinsic-size:auto 48px}
 li span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 li button{padding:2px 10px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){.sea i{animation:none}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(prefers-reduced-motion:reduce){.sea svg{animation:none}}
 #go,#again{display:block;width:100%}
 #again{background:#15803d;color:#fff;border:0;padding:14px;font-size:1.15rem;font-weight:700;margin:12px 0}
 [hidden]{display:none!important}
@@ -56,36 +59,183 @@ ol.big{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .run #clock{animation:beat 1s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.run #clock{animation:none}}
+.btn{border-radius:12px;font-weight:600;box-shadow:0 4px 12px #0003;transition:transform .15s}
+.btn:hover:enabled{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--water),var(--deep));border:0;color:#fff}
+.btn-primary:hover,.btn-primary:disabled{background:var(--deep);color:#fff}
+.btn-outline-primary{color:var(--ink);border:1px solid var(--water);background:var(--card)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;box-shadow:0 10px 30px #0002}
+.form-control{margin:8px 0;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.form-control:focus{background:var(--bg);color:var(--ink)}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover}
+header{justify-content:flex-end}
+h1{color:var(--deep)}
+#auth{max-width:420px;margin:6vh auto;padding:28px;border-radius:18px;box-shadow:0 20px 50px #0f172a22}
+#auth h2{color:var(--deep);font-weight:700;text-align:center;margin:0}
+.sub{text-align:center;color:var(--mute);font-size:.8rem}
+.tabs{display:flex;gap:4px;padding:4px;margin:16px 0;background:var(--bg);border-radius:10px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);border-radius:8px;padding:8px}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 6px #0002}
+#auth label{display:block;margin-top:10px;font-size:.85rem}
+#auth .form-control{padding:10px 12px;margin:4px 0}
+#enter{width:100%;padding:11px;margin-top:20px}
+.note{font-size:.75rem;color:var(--mute);margin:14px 0 0}
+.btn-primary,.btn-primary:hover,.btn-primary:disabled,#go{background:linear-gradient(90deg,#b8860b,#e3b64a);border:0;color:#fff}
+.btn-outline-primary{border-color:var(--line)}
+.btn-outline-primary:hover,.btn-outline-primary:disabled{background:var(--bg);color:var(--deep);border-color:#c9971c}
+#drop{border:2px dashed #c9971c;box-shadow:0 10px 30px #0f172a12}
+main.in{max-width:1140px}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;margin-top:16px}
+nav{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--water);border-radius:18px;padding:12px;box-shadow:0 10px 30px #0002}
+nav button{border:0;background:none;text-align:left;border-radius:10px;padding:10px 12px;font-weight:600}
+nav button[aria-current=page]{background:linear-gradient(90deg,#b8860b,#e3b64a);color:#1c1402}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats .panel{margin:0}.stats b{display:block;font-size:1.7rem;color:var(--deep)}
+.btn-primary,.btn-primary:hover,.btn-primary:disabled,#go{color:#1c1402}
+dialog{width:min(90vw,380px);border:1px solid var(--water);border-radius:18px;background:var(--card);color:var(--ink);padding:24px;text-align:center;box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#0009;backdrop-filter:blur(4px)}
+dialog .bar{justify-content:center}
+@media(max-width:720px){.shell{grid-template-columns:1fr}nav{position:static;flex-direction:row;flex-wrap:wrap}}
+/* layout */
+body{overflow-x:hidden;font-size:15px}
+header{display:block;position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.hin{display:flex;align-items:center;gap:8px;max-width:1280px;margin:auto;padding:0 20px;min-height:60px}
+h1{font-size:1.2rem;font-weight:800;white-space:nowrap}
+.hin>#lang{margin-left:auto}
+#user{display:flex;align-items:center;gap:10px;margin-left:6px;padding-left:14px;border-left:1px solid var(--line)}
+#user[hidden]{display:none!important}
+#who{max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.av{width:34px;height:34px;flex:none}
+#out,#out:hover{background:#dc2626;color:#fff;border:0;white-space:nowrap}
+main,main.in{max-width:1280px;padding:20px 20px 100px}
+.shell{grid-template-columns:220px minmax(0,1fr);gap:24px;margin:0}
+.shell>*{min-width:0}
+nav{top:80px;border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:8px}
+nav button[aria-current=page]{background:var(--line);color:var(--ink);box-shadow:inset 3px 0 var(--water)}
+.panel,#drop{border-radius:12px;box-shadow:0 1px 3px #0001}
+.panel{margin:16px 0}
+#auth{margin:5vh auto;border-radius:16px}
+.btn{border-radius:8px;box-shadow:none}
+.stats .panel span{color:var(--mute)}
+.rec{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#hist .bar{padding:10px 0;border-top:1px solid var(--line)}
+#hist .bar span{min-width:200px;overflow-wrap:anywhere}
+.sea{height:14vh;z-index:-1}
+@media(max-width:760px){
+.hin{padding:8px 12px;flex-wrap:wrap}
+#user{order:3;width:100%;margin:0;padding:8px 0 0;border-left:0;border-top:1px solid var(--line)}
+#who{flex:1;max-width:none}
+main,main.in{padding:14px 12px 100px}
+.shell{display:block}
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:30;flex-direction:row;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;text-align:center;padding:10px 4px;font-size:.85rem}
+nav button[aria-current=page]{box-shadow:inset 0 3px var(--water)}
+#auth{padding:20px;margin-top:2vh}
+ol.big{grid-template-columns:1fr}
+ol.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+}
+/* v7 */
+:root{--bg:#fff;--card:#fff;--ink:#141414;--mute:#6b6b6b;--line:#ececec}
+[data-theme=dark]{--bg:#1a1a1a;--card:#262626;--ink:#eee;--mute:#a3a3a3;--line:#353535}
+body,button,input{font-family:Inter,"Hind Siliguri",system-ui,sans-serif}
+body{font-size:14px}.sea{display:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(50% 55% at 8% 20%,#f3d98a55,transparent),radial-gradient(45% 70% at 92% 25%,#e9b94966,transparent),radial-gradient(40% 40% at 50% 10%,#fff3c455,transparent)}
+[data-theme=dark] body::before{display:none}
+header,.hin{min-height:54px}header{background:var(--card)}
+h1{cursor:pointer;color:var(--ink)}
+#guest{display:flex;gap:8px;margin-left:8px}#guest[hidden],#landing[hidden],#auth[hidden]{display:none!important}
+.btn.pill{border-radius:99px;padding:10px 20px}
+.btn.solid,.btn.solid:hover{background:var(--ink);color:var(--bg);border:0}
+.btn.link{color:var(--ink)}
+#landing{text-align:center;padding:11vh 0 20px}
+#landing h2{font:400 clamp(2.6rem,7vw,4.8rem)/1.05 Newsreader,"Hind Siliguri",serif;letter-spacing:-.02em;margin-bottom:18px}
+#landing p{color:var(--mute);font-size:1.05rem;max-width:460px;margin:0 auto 26px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:12vh}
+.feats b,.feats span{display:block}.feats span{color:var(--mute)}
+.panel{box-shadow:none}
+.shell{gap:28px}
+nav{background:none;border:0;border-right:1px solid var(--line);border-radius:0;min-height:calc(100vh - 100px);top:74px}
+nav button::before{content:attr(data-i);display:inline-block;width:26px}
+nav button[aria-current=page]{box-shadow:none;background:var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#cal i{font-style:normal;line-height:30px;border-radius:50%}
+#cal .has{background:#e3b64a55}#cal .today{background:#16a34a;color:#fff}
+.rec,#hist .bar{padding:12px;border:0;border-radius:8px;margin:0!important}
+.rec:nth-child(odd),#hist .bar:nth-of-type(even),ol:not(.grid):not(.big) li:nth-child(odd){background:var(--line)}
+ol:not(.grid):not(.big) li{border:0;border-radius:8px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+@media(max-width:760px){nav{min-height:0;top:auto;background:var(--card);border-right:0;border-top:1px solid var(--line)}nav button::before{display:block;width:auto}h1{font-size:1rem}.hin>.btn{padding:4px 8px}#guest{order:3;width:100%;justify-content:flex-end;margin:0}}
+/* v8 */
+body::before{background:radial-gradient(45% 75% at 90% 25%,#a7e6df99,transparent),radial-gradient(35% 60% at 2% 30%,#c4ecef88,transparent),radial-gradient(40% 55% at 45% 5%,#fdf6cf99,transparent),radial-gradient(40% 50% at 65% 55%,#d9f4cc77,transparent);filter:blur(20px);animation:aura 14s ease-in-out infinite alternate}
+@keyframes aura{to{transform:translate(2%,3%) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+.btn.ghost{border:1px solid var(--ink);color:var(--ink);background:none}
+#how{margin:14vh 0 40px}#how h3{font:400 2.2rem Newsreader,"Hind Siliguri",serif}
+ol.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-height:none;list-style:decimal inside}
+ol.steps li{display:list-item;flex:1 1 220px;border:1px solid var(--line);border-radius:16px!important;padding:24px;background:var(--card)!important}
+.chips{margin:10px 0}.chips button{border:0;border-radius:99px;padding:6px 16px;background:var(--line);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:760px){[data-s]{display:none}}
 </style>
 </head>
 <body>
-<div class="sea"><i></i><i></i></div>
+<div class="sea"><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C200 20 400 20 600 100S1000 180 1200 100S1600 20 1800 100S2200 180 2400 100V200H0Z"/></svg><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C200 20 400 20 600 100S1000 180 1200 100S1600 20 1800 100S2200 180 2400 100V200H0Z"/></svg><svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 100C200 20 400 20 600 100S1000 180 1200 100S1600 20 1800 100S2200 180 2400 100V200H0Z"/></svg></div>
+<header><div class="hin"><h1>Super PDF Merger</h1><button class="btn btn-outline-primary btn-sm" id="lang">বাংলা</button><button class="btn btn-outline-primary btn-sm" id="theme"></button><div id="guest"><button class="btn btn-sm link" data-s="feats" data-t="nf"></button><button class="btn btn-sm link" data-s="how" data-t="nh"></button><button id="signin" class="btn btn-sm link" data-t="signin"></button><button class="btn btn-sm pill solid" id="join" data-t="create"></button></div><div id="user" hidden><img id="me" class="av" alt=""><b id="who"></b><button id="out" class="btn btn-sm" data-t="out"></button></div></div></header>
 <main>
-<header><h1>Super PDF Merger</h1><button id="lang">বাংলা</button><button id="theme"></button></header>
-<label id="drop"><b data-t="drop"></b><span data-t="private"></span><input id="pick" type="file" accept=".pdf,application/pdf" multiple></label>
+
+<section id="landing">
+<h2 data-t="hero"></h2><p data-t="lead"></p>
+<button class="btn pill solid" id="start2" data-t="start"></button> <button class="btn pill ghost" id="have" data-t="signin"></button>
+<div class="feats" id="feats"><div><b data-t="f1"></b><span data-t="d1"></span></div><div><b data-t="f2"></b><span data-t="d2"></span></div><div><b data-t="f3"></b><span data-t="d3"></span></div></div>
+<div id="how"><h3 data-t="nh"></h3><ol class="steps"><li data-t="h1"></li><li data-t="h2"></li><li data-t="h3"></li></ol></div>
+</section>
+<section id="auth" class="panel" hidden>
+<h2 class="h4">Super PDF Merger</h2>
+<div class="sub" data-t="tag"></div>
+<div class="tabs"><button id="tin" data-t="signin"></button><button id="tup" data-t="signup"></button></div>
+<label for="email" data-t="email"></label><input id="email" type="email" class="form-control" autocomplete="email">
+<label for="pass" data-t="pass"></label><input id="pass" type="password" class="form-control">
+<div id="extra" hidden><label for="uname" data-t="uname"></label><input id="uname" class="form-control"><label for="dp" data-t="dp"></label><input id="dp" type="file" accept="image/*" class="form-control"></div>
+<button id="enter" class="btn btn-primary"></button>
+<p class="note" data-t="note"></p>
+<p id="amsg" class="info" aria-live="polite"></p>
+</section>
+<div id="app" hidden><div class="shell">
+<nav><button data-go="dash" data-t="dash" data-i="▦"></button><button data-go="merge" data-t="merger" data-i="⧉"></button><button data-go="past" data-t="history" data-i="◷"></button></nav>
+<div>
+<div data-page="dash"><h2 class="h4" data-t="dash"></h2><div class="stats">
+<div class="panel"><span data-t="sN"></span><b id="sN">0</b></div><div class="panel"><span data-t="sP"></span><b id="sP">0</b></div><div class="panel"><span data-t="sS"></span><b id="sS">0 MB</b></div></div>
+<button class="btn btn-primary" data-go="merge" data-t="start" style="margin-top:16px"></button><div class="two"><section class="panel"><h3 class="h6" data-t="recent"></h3><div id="recent"></div></section><section class="panel"><h3 class="h6" id="month"></h3><div id="cal"></div></section></div></div>
+<div data-page="merge" hidden><label id="drop"><b data-t="drop"></b><span data-t="private"></span><input id="pick" type="file" accept=".pdf,application/pdf" multiple></label>
 <p class="info" id="pc"></p>
 <p class="info" id="sum"></p>
-<div class="row"><button id="sort" data-t="sort"></button><button id="clear" data-t="clear"></button><button id="more" data-t="more"></button>
-<button data-v="list" data-t="vl"></button><button data-v="grid" data-t="vg"></button><button data-v="big" data-t="vb"></button></div>
+<div class="bar"><button class="btn btn-outline-primary btn-sm" id="sort" data-t="sort"></button><button class="btn btn-outline-primary btn-sm" id="clear" data-t="clear"></button><button class="btn btn-outline-primary btn-sm" id="more" data-t="more"></button>
+<button class="btn btn-outline-primary btn-sm" data-v="list" data-t="vl"></button><button class="btn btn-outline-primary btn-sm" data-v="grid" data-t="vg"></button><button class="btn btn-outline-primary btn-sm" data-v="big" data-t="vb"></button></div>
 <ol id="list"></ol>
-<button id="go" data-t="go" disabled></button>
+<button class="btn btn-primary" id="go" data-t="go" disabled></button>
 <div id="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle id="arc" cx="60" cy="60" r="50"/></svg><div id="clock" role="timer"></div></div>
 <div id="tank"><div id="fill"></div><div id="pct"></div></div>
 <p class="info" id="status" aria-live="polite"></p>
 <p id="warn"></p>
-<button id="again" data-t="again" hidden></button>
+<button class="btn" id="again" data-t="again" hidden></button>
+<div id="savebox" class="panel" hidden><input id="person" class="form-control" data-p="person"><button id="save" class="btn btn-primary" data-t="save"></button></div>
+</div>
+<section class="panel" data-page="past" hidden><h2 class="h5" data-t="history"></h2><input id="q" class="form-control" data-p="search"><div class="bar chips"><button data-f="0" data-t="all" aria-pressed="true"></button><button data-f="1" data-t="today"></button><button data-f="7" data-t="week"></button></div><div id="hist"></div></section>
+</div></div></div>
+<dialog id="dlg"><h2 class="h5" id="dmsg"></h2><div class="bar"><button class="btn btn-outline-primary" id="no" data-t="no"></button><button class="btn btn-primary" id="yes" data-t="yes" style="width:auto"></button></div></dialog>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 const T={
-en:{more:"+ Add more PDFs",vl:"List",vg:"Grid",vb:"Large preview",drop:"Drop PDFs here or click to choose",private:"Files stay on this computer. No compression.",sort:"Sort by name",clear:"Remove all",go:"Merge and download",again:"⬇ Download PDF",dark:"Dark",light:"Light",
+en:{nf:"Features",nh:"How it works",h1:"Add your PDFs",h2:"Arrange them in order",h3:"Merge and download",search:"Search by name",all:"All",today:"Today",week:"Last 7 days",nomatch:"No matches.",create:"Create free account",hero:"Every page, one document",lead:"Merge hundreds of PDFs on your own computer. Nothing is uploaded and nothing is compressed.",f1:"Private",d1:"Your files stay on this device.",f2:"Original quality",d2:"Pages are copied without recompression.",f3:"Saved history",d3:"Find past merges by date and name.",recent:"Recent saves",dash:"Dashboard",merger:"PDF Merger",sN:"Saved merges",sP:"Saved pages",sS:"Storage used",start:"Start merging",yes:"Confirm",no:"Cancel",qMerge:"Merge these files now?",qClear:"Remove all files from the list?",qOut:"Sign out?",qDel:"Delete this saved PDF permanently?",tag:"Merge PDFs on your computer, no compression",note:"Accounts live only in this browser. Passwords are salted and hashed (PBKDF2); nothing is sent anywhere.",welcome:"Your account",email:"Email address",pass:"Password (6+ characters)",uname:"Username",dp:"Profile picture",signin:"Sign in",signup:"Sign up",toUp:"Create an account",toIn:"I have an account",out:"Sign out",person:"Person name",save:"Save to history",history:"History",none:"Nothing saved yet.",dl:"Download",del:"Delete",saved:"Saved.",nosave:"Could not save. Browser storage may be full.",bad:"Wrong email or password.",fill:"Enter a valid email, username and a password of 6+ characters.",taken:"This email already has an account.",more:"+ Add more PDFs",vl:"List",vg:"Grid",vb:"Large preview",drop:"Drop PDFs here or click to choose",private:"Files stay on this computer. No compression.",sort:"Sort by name",clear:"Remove all",go:"Merge and download",again:"⬇ Download PDF",dark:"Dark",light:"Light",
 pc:(c,m)=>`Your computer: ${c} processor threads, about ${m} GB RAM${m>=8?" or more":""}`,
 sum:(n,mb,b,t)=>`${n} files, ${mb} MB, ${b} batches. Estimated time: about ${t}`,
 run:(b,B,i,n,t)=>`Batch ${b} of ${B}: file ${i} of ${n}. About ${t} left`,
 save:"Writing the merged PDF. Please keep this tab open.",done:(p,mb,t)=>`Done. ${p} pages, ${mb} MB, took ${t}. Download started.`,
 big:"This is very large for your RAM. The browser may run out of memory. If it does, merge in two or three parts.",
 skip:"NOT included (damaged or password protected):",fail:"Merge failed, most likely not enough memory. Try fewer files.",net:"Could not load the PDF engine. Connect to the internet and reload.",s:"sec",m:"min"},
-bn:{more:"+ আরও PDF যোগ করুন",vl:"তালিকা",vg:"গ্রিড",vb:"বড় প্রিভিউ",drop:"এখানে PDF ছাড়ুন অথবা ক্লিক করে বাছাই করুন",private:"ফাইল আপনার কম্পিউটারেই থাকবে। কোনো কম্প্রেশন নেই।",sort:"নাম অনুযায়ী সাজান",clear:"সব মুছুন",go:"মার্জ করে ডাউনলোড করুন",again:"⬇ PDF ডাউনলোড করুন",dark:"ডার্ক",light:"লাইট",
+bn:{nf:"ফিচার",nh:"যেভাবে কাজ করে",h1:"PDF যোগ করুন",h2:"ক্রম ঠিক করুন",h3:"মার্জ করে ডাউনলোড করুন",search:"নাম দিয়ে খুঁজুন",all:"সব",today:"আজ",week:"গত ৭ দিন",nomatch:"কিছু মেলেনি।",create:"ফ্রি অ্যাকাউন্ট খুলুন",hero:"সব পৃষ্ঠা, এক ডকুমেন্টে",lead:"নিজের কম্পিউটারেই শত শত PDF মার্জ করুন। কিছু আপলোড বা কম্প্রেস হয় না।",f1:"ব্যক্তিগত",d1:"ফাইল এই ডিভাইসেই থাকে।",f2:"আসল মান",d2:"নতুন করে কম্প্রেস না করেই পৃষ্ঠা কপি হয়।",f3:"সেভ করা হিস্টোরি",d3:"তারিখ ও নাম দিয়ে পুরনো মার্জ খুঁজুন।",recent:"সাম্প্রতিক সেভ",dash:"ড্যাশবোর্ড",merger:"PDF মার্জার",sN:"সেভ করা মার্জ",sP:"সেভ করা পৃষ্ঠা",sS:"ব্যবহৃত স্টোরেজ",start:"মার্জ শুরু করুন",yes:"নিশ্চিত করুন",no:"বাতিল",qMerge:"এখন ফাইলগুলো মার্জ করবেন?",qClear:"তালিকার সব ফাইল সরাবেন?",qOut:"সাইন আউট করবেন?",qDel:"সেভ করা PDF স্থায়ীভাবে মুছবেন?",tag:"আপনার কম্পিউটারেই PDF মার্জ করুন, কম্প্রেশন ছাড়া",note:"অ্যাকাউন্ট শুধু এই ব্রাউজারেই থাকে। পাসওয়ার্ড সল্ট ও হ্যাশ করা হয় (PBKDF2); কোথাও কিছু পাঠানো হয় না।",welcome:"আপনার অ্যাকাউন্ট",email:"ইমেইল ঠিকানা",pass:"পাসওয়ার্ড (৬+ অক্ষর)",uname:"ইউজারনেম",dp:"প্রোফাইল ছবি",signin:"সাইন ইন",signup:"সাইন আপ",toUp:"নতুন অ্যাকাউন্ট খুলুন",toIn:"আমার অ্যাকাউন্ট আছে",out:"সাইন আউট",person:"ব্যক্তির নাম",save:"হিস্টোরিতে সেভ করুন",history:"হিস্টোরি",none:"এখনো কিছু সেভ হয়নি।",dl:"ডাউনলোড",del:"মুছুন",saved:"সেভ হয়েছে।",nosave:"সেভ হয়নি। ব্রাউজার স্টোরেজ ভরা থাকতে পারে।",bad:"ইমেইল বা পাসওয়ার্ড ভুল।",fill:"সঠিক ইমেইল, ইউজারনেম ও ৬+ অক্ষরের পাসওয়ার্ড দিন।",taken:"এই ইমেইলে আগেই অ্যাকাউন্ট আছে।",more:"+ আরও PDF যোগ করুন",vl:"তালিকা",vg:"গ্রিড",vb:"বড় প্রিভিউ",drop:"এখানে PDF ছাড়ুন অথবা ক্লিক করে বাছাই করুন",private:"ফাইল আপনার কম্পিউটারেই থাকবে। কোনো কম্প্রেশন নেই।",sort:"নাম অনুযায়ী সাজান",clear:"সব মুছুন",go:"মার্জ করে ডাউনলোড করুন",again:"⬇ PDF ডাউনলোড করুন",dark:"ডার্ক",light:"লাইট",
 pc:(c,m)=>`আপনার কম্পিউটার: ${c}টি প্রসেসর থ্রেড, প্রায় ${m} GB${m>=8?" বা বেশি":""} RAM`,
 sum:(n,mb,b,t)=>`${n}টি ফাইল, ${mb} MB, ${b}টি ব্যাচ। আনুমানিক সময়: প্রায় ${t}`,
 run:(b,B,i,n,t)=>`ব্যাচ ${b}/${B}: ফাইল ${i}/${n}। আর প্রায় ${t}`,
@@ -94,7 +244,7 @@ big:"আপনার RAM-এর তুলনায় ফাইল অনেক 
 skip:"যুক্ত হয়নি (নষ্ট বা পাসওয়ার্ড দেওয়া):",fail:"মার্জ ব্যর্থ, সম্ভবত মেমোরি কম। কম ফাইল দিয়ে চেষ্টা করুন।",net:"PDF ইঞ্জিন লোড হয়নি। ইন্টারনেট সংযোগ দিয়ে রিলোড করুন।",s:"সেকেন্ড",m:"মিনিট"}};
 const $=id=>document.getElementById(id);
 const cores=navigator.hardwareConcurrency||4,ram=navigator.deviceMemory||4;
-let lang="en",files=[],busy=false,url=null,view="list";
+let lang="en",files=[],busy=false,url=null,view="list",range=0,user=null,signup=false,last=null;
 const PDFJS="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 const thumbs=new WeakMap();let queue=Promise.resolve();
 async function thumb(f,box){
@@ -132,6 +282,10 @@ function batches(){
   return out;
 }
 function render(){
+  document.documentElement.dataset.bsTheme=document.documentElement.dataset.theme;
+  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t()[e.dataset.p]);
+  $("enter").textContent=signup?t().signup:t().signin;$("tin").setAttribute("aria-pressed",!signup);$("tup").setAttribute("aria-pressed",signup);$("guest").hidden=!!user;document.querySelector("main").classList.toggle("in",!!user);
+  $("out").disabled=busy;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t()[e.dataset.t]);
   $("lang").textContent=lang=="en"?"বাংলা":"English";
   $("theme").textContent=document.documentElement.dataset.theme=="dark"?t().light:t().dark;
@@ -148,7 +302,7 @@ function render(){
     if(thumbs.has(f))th.replaceChildren(thumbs.get(f));else seen.observe(th);
     li.append(th,s);
     for(const [label,fn] of [["↑",()=>i&&files.splice(i-1,0,...files.splice(i,1))],["↓",()=>files.splice(i+1,0,...files.splice(i,1))],["✕",()=>files.splice(i,1)]]){
-      const b=document.createElement("button");b.textContent=label;b.disabled=busy;if(label=="✕"){b.className="x";b.ariaLabel="Remove "+f.name}
+      const b=document.createElement("button");b.className="btn btn-outline-primary btn-sm";b.textContent=label;b.disabled=busy;if(label=="✕"){b.className="btn btn-sm x";b.ariaLabel="Remove "+f.name}
       b.onclick=()=>{const y=$("list").scrollTop;fn();render();$("list").scrollTop=y};li.append(b);
     }
     frag.append(li);
@@ -158,8 +312,9 @@ function render(){
   $("sort").disabled=$("clear").disabled=$("pick").disabled=$("more").disabled=busy;
 }
 function add(list){
-  if(busy)return;
-  $("again").hidden=true;
+  if(busy||!user)return;
+  go("merge");
+  $("again").hidden=true;$("savebox").hidden=true;
   for(const f of list)if(/\.pdf$/i.test(f.name)||f.type=="application/pdf")files.push(f);
   render();
 }
@@ -171,9 +326,9 @@ addEventListener("dragleave",()=>$("drop").classList.remove("over"));
 addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");add(e.dataTransfer.files)});
 $("sort").onclick=()=>{files.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));render()};
 $("clear").onclick=()=>{files=[];render()};
-$("lang").onclick=()=>{lang=lang=="en"?"bn":"en";document.documentElement.lang=lang;render()};
+$("lang").onclick=()=>{lang=lang=="en"?"bn":"en";document.documentElement.lang=lang;render();history_()};
 $("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme=="dark"?"light":"dark";render()};
-document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+document.documentElement.dataset.theme="light";
 
 // Runs in a background thread so the page never freezes
 function worker(){
@@ -201,7 +356,7 @@ $("again").onclick=download;
 $("go").onclick=()=>{
   const groups=batches(),n=files.length,all=total(),start=performance.now();
   const w=new Worker(URL.createObjectURL(new Blob([`(${worker})()`],{type:"text/javascript"})));
-  busy=true;$("again").hidden=true;$("warn").textContent="";$("tank").style.display="block";
+  busy=true;$("again").hidden=true;$("savebox").hidden=true;$("warn").textContent="";$("tank").style.display="block";
   if(url)URL.revokeObjectURL(url);
   const progress=p=>{$("fill").style.transform=`translateX(${p-100}%)`;$("pct").textContent=Math.round(p)+"%"};
   const skippedText=s=>s.length?t().skip+"\n"+s.join("\n"):"";
@@ -221,7 +376,7 @@ $("go").onclick=()=>{
     }else if(m.type=="save"){progress(92);$("status").textContent=t().save}
     else if(m.type=="done"){
       url=URL.createObjectURL(new Blob([m.data],{type:"application/pdf"}));
-      stop(true);download();progress(100);$("again").hidden=false;
+      stop(true);download();progress(100);last={blob:new Blob([m.data],{type:"application/pdf"}),pages:m.pages};$("savebox").hidden=false;$("again").hidden=false;
       $("status").textContent=t().done(m.pages,MB(m.data.length),time(secs));
       end();$("warn").textContent=skippedText(m.skipped);
     }else{
@@ -234,6 +389,92 @@ $("go").onclick=()=>{
 };
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";
 render();
+
+// Local accounts and history (IndexedDB, this browser only)
+const dbp=new Promise((ok,no)=>{const q=indexedDB.open("superpdf",1);
+  q.onupgradeneeded=()=>{q.result.createObjectStore("users",{keyPath:"email"});q.result.createObjectStore("history",{keyPath:"id",autoIncrement:true}).createIndex("email","email")};
+  q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+async function db(store,mode,fn){const d=await dbp;return new Promise((ok,no)=>{const x=d.transaction(store,mode),q=fn(x.objectStore(store));x.oncomplete=()=>ok(q.result);x.onabort=x.onerror=()=>no(x.error)})}
+async function hash(pass,salt){
+  const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveBits"]);
+  return [...new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:150000,hash:"SHA-256"},k,256))].join(",");
+}
+function store(v){try{v?localStorage.setItem("spm",v):localStorage.removeItem("spm")}catch(x){}}
+function enter(u){
+  user=u;store(u.email);$("landing").hidden=true;$("guest").hidden=true;go("dash");document.querySelector("main").classList.add("in");document.querySelector("h1").hidden=false;$("auth").hidden=true;$("app").hidden=false;$("user").hidden=false;$("who").textContent=u.name;$("who").title=u.email;
+  if($("me").src)URL.revokeObjectURL($("me").src);
+  if(u.dp){$("me").src=URL.createObjectURL(u.dp);$("me").hidden=false}else{$("me").removeAttribute("src");$("me").hidden=true}
+  history_();
+}
+$("tin").onclick=$("tup").onclick=e=>{signup=e.currentTarget.id=="tup";$("extra").hidden=!signup;$("amsg").textContent="";render()};
+$("enter").onclick=async()=>{
+  const email=$("email").value.trim().toLowerCase(),pass=$("pass").value,name=$("uname").value.trim();
+  const say=k=>$("amsg").textContent=t()[k];
+  if(!/^\S+@\S+\.\S+$/.test(email)||pass.length<6||(signup&&!name))return say("fill");
+  let u=await db("users","readonly",o=>o.get(email));
+  if(signup){
+    if(u)return say("taken");
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    u={email,name,salt,hash:await hash(pass,salt),dp:$("dp").files[0]||null,created:Date.now()};
+    await db("users","readwrite",o=>o.add(u));
+  }else if(!u||u.hash!==await hash(pass,u.salt))return say("bad");
+  $("pass").value="";$("amsg").textContent="";enter(u);
+};
+$("pass").onkeydown=e=>{if(e.key=="Enter")$("enter").click()};
+$("out").onclick=()=>{user=null;last=null;store();files=[];if(url)URL.revokeObjectURL(url);url=null;
+  ["again","savebox","app","user"].forEach(i=>$(i).hidden=true);$("timer").style.display=$("tank").style.display="none";$("status").textContent=$("warn").textContent="";$("auth").hidden=true;$("landing").hidden=false;render()};
+$("save").onclick=async()=>{
+  const person=$("person").value.trim()||"merged";
+  try{await db("history","readwrite",o=>o.add({email:user.email,person,time:Date.now(),blob:last.blob,pages:last.pages}));
+    $("person").value="";$("savebox").hidden=true;$("status").textContent=t().saved;history_()}
+  catch(x){$("warn").textContent=t().nosave}
+};
+async function history_(){
+  if(!user)return;
+  const me=user.email,rows=await db("history","readonly",o=>o.index("email").getAll(me));
+  if(user?.email!==me)return;
+  const loc=lang=="bn"?"bn-BD":"en-GB",box=document.createDocumentFragment();let day="";
+  const since=range?new Date().setHours(0,0,0,0)-(range-1)*864e5:0,word=$("q").value.trim().toLowerCase();
+  rows.sort((a,b)=>b.time-a.time);
+  const shown=rows.filter(h=>h.time>=since&&h.person.toLowerCase().includes(word));
+  for(const h of shown){
+    const d=new Date(h.time),ds=d.toLocaleDateString(loc,{dateStyle:"full"});
+    if(ds!=day){const x=document.createElement("h3");x.className="h6 mt-3";x.textContent=day=ds;box.append(x)}
+    const row=document.createElement("div");row.className="bar mb-2";
+    const info=document.createElement("span");info.style.flex="1";info.textContent=`${h.person}, ${d.toLocaleTimeString(loc)}, ${h.pages} p, ${MB(h.blob.size)} MB`;row.append(info);
+    for(const [k,cls,fn] of [["dl","btn-success",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(h.blob);a.download=h.person+".pdf";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}],["del","btn-outline-danger",async()=>{if(!await ask(t().qDel))return;await db("history","readwrite",o=>o.delete(h.id));history_()}]]){
+      const b=document.createElement("button");b.className="btn btn-sm "+cls;b.textContent=t()[k];b.onclick=fn;row.append(b)}
+    box.append(row);
+  }
+  $("sN").textContent=rows.length;$("sP").textContent=rows.reduce((a,h)=>a+h.pages,0);$("sS").textContent=MB(rows.reduce((a,h)=>a+h.blob.size,0))+" MB";
+  $("recent").replaceChildren(...(rows.length?rows.slice(0,5).map(h=>{const d=document.createElement("div");d.className="rec";const a=document.createElement("span"),b=document.createElement("span");a.textContent=h.person;b.textContent=new Date(h.time).toLocaleString(loc);d.append(a,b);return d}):[t().none]));
+  const now=new Date(),y=now.getFullYear(),mo=now.getMonth(),marked=new Set(rows.map(h=>new Date(h.time).toDateString()));
+  $("month").textContent=now.toLocaleDateString(loc,{month:"long",year:"numeric"});
+  $("cal").replaceChildren(...Array.from({length:new Date(y,mo,1).getDay()},()=>document.createElement("i")),...Array.from({length:new Date(y,mo+1,0).getDate()},(_,n)=>{const c=document.createElement("i"),d=new Date(y,mo,n+1);c.textContent=(n+1).toLocaleString(loc);if(marked.has(d.toDateString()))c.className="has";if(n+1==now.getDate())c.classList.add("today");return c}));
+  $("hist").replaceChildren(shown.length?box:rows.length?t().nomatch:t().none);
+}
+function go(p){
+  document.querySelectorAll("[data-page]").forEach(e=>e.hidden=e.dataset.page!=p);
+  document.querySelectorAll("nav [data-go]").forEach(e=>e.dataset.go==p?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current"));
+}
+document.querySelectorAll("[data-go]").forEach(e=>e.onclick=()=>go(e.dataset.go));
+function ask(msg){
+  const d=$("dlg");$("dmsg").textContent=msg;d.returnValue="";d.showModal();
+  return new Promise(ok=>d.onclose=()=>ok(d.returnValue=="y"));
+}
+$("yes").onclick=()=>$("dlg").close("y");$("no").onclick=()=>$("dlg").close();
+for(const [id,q] of [["go","qMerge"],["clear","qClear"],["out","qOut"]]){
+  const run=$(id).onclick;$(id).onclick=async()=>{if(await ask(t()[q]))run()};
+}
+function openAuth(up){signup=up;$("extra").hidden=!up;$("landing").hidden=true;$("auth").hidden=false;$("amsg").textContent="";render();$("email").focus()}
+$("signin").onclick=()=>openAuth(false);$("join").onclick=$("start2").onclick=()=>openAuth(true);
+document.querySelector("h1").onclick=()=>{if(!user){$("auth").hidden=true;$("landing").hidden=false}};
+$("have").onclick=()=>openAuth(false);
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{$("auth").hidden=true;$("landing").hidden=false;$(b.dataset.s).scrollIntoView({behavior:"smooth",block:"center"})});
+$("q").oninput=()=>history_();
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{range=+b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x==b));history_()});
+(async()=>{let e;try{e=localStorage.getItem("spm")}catch(x){}
+  if(e){const u=await db("users","readonly",o=>o.get(e));if(u)enter(u)}})();
 </script>
 </body>
 </html>
